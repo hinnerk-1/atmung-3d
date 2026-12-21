@@ -108,11 +108,24 @@ h2 { font: 700 clamp(1.2rem, 2vw, 1.55rem)/1.12 Georgia, serif; }
   height: auto;
   max-width: none;
   mix-blend-mode: multiply;
-  mask-image: radial-gradient(ellipse 66% 64% at 50% 50%, #000 65%, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse 66% 64% at 50% 50%, #000 65%, transparent 95%);
+  mask-image: linear-gradient(to right, transparent var(--edge-left), #000 20%, #000 80%, transparent var(--edge-right)),
+    linear-gradient(to bottom, transparent 1%, #000 6%, #000 93%, transparent 98%);
+  mask-composite: intersect;
 }
-.anatomy-plate .plate-image { width: 155.556%; left: -27.778%; top: -2.239%; }
-.pleura-plate .plate-image { width: 144.828%; left: -24.483%; top: -2.918%; }
+.anatomy-plate .plate-image {
+  --edge-left: 18%;
+  --edge-right: 82%;
+  width: 155.556%;
+  left: -27.778%;
+  top: -2.239%;
+}
+.pleura-plate .plate-image {
+  --edge-left: 17%;
+  --edge-right: 86%;
+  width: 144.828%;
+  left: -24.483%;
+  top: -2.918%;
+}
 /* Clip only the illustration and keep the interactive targets in normal touch flow. */
 .specimen { overflow: clip; overflow-clip-margin: 8px; }
 .overlay, #pins { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -149,6 +162,7 @@ h2 { font: 700 clamp(1.2rem, 2vw, 1.55rem)/1.12 Georgia, serif; }
 }
 .pin-label {
   position: absolute;
+  width: max-content;
   max-width: 196px;
   padding: 4px 8px;
   border: 1px solid var(--line);
@@ -178,7 +192,19 @@ figcaption { text-align: center; padding: 4px 0; }
 .specimen-info p, details p + p { margin-top: 8px; }
 .field { display: grid; gap: 4px; }
 .field label, .coupling label { font-weight: 700; }
-.field select { width: 100%; min-width: 0; }
+.field select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding-inline-end: 32px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--deep) 50%),
+    linear-gradient(135deg, var(--deep) 50%, transparent 50%);
+  background-size: 4px 4px;
+  background-position: calc(100% - 16px) center, calc(100% - 12px) center;
+  background-repeat: no-repeat;
+}
+.field select:hover { background-color: #e8e4d7; }
 .side .quiet { justify-self: start; text-align: left; }
 
 .experiment { border-top: 1px solid var(--line); padding-top: 8px; }
