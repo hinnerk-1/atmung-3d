@@ -39,10 +39,16 @@ function showStation(id, focus = true) {
   }
   $('question').textContent = station.question;
   $('subtitle').textContent = station.prompt;
-  $('previous').hidden = index === 0;
-  $('previous').textContent = index ? `‹ Zurück: ${stations[index - 1].title}` : '';
-  $('next').hidden = index === stations.length - 1;
-  $('next').textContent = index < stations.length - 1 ? `Weiter: ${stations[index + 1].title} ›` : '';
+  const previous = stations[index - 1];
+  const next = stations[index + 1];
+  $('previous').hidden = !previous;
+  $('previous').textContent = previous ? `‹ Zurück: ${previous.title}` : '';
+  $('next').hidden = !next;
+  $('next').textContent = next ? `Weiter: ${next.title} ›` : '';
+  $('top-previous').disabled = !previous;
+  $('top-previous').setAttribute('aria-label', previous ? `Zurück: ${previous.title}` : 'Zurück');
+  $('top-next').disabled = !next;
+  $('top-next').setAttribute('aria-label', next ? `Weiter: ${next.title}` : 'Weiter');
   setMenu(false);
   $('quiz').open = false;
   showCard(station.card);
@@ -385,8 +391,12 @@ document.addEventListener('click', event => {
   if (!$('lesson-nav').hidden && !$('lesson-nav').contains(event.target) && !$('learn').contains(event.target)) setMenu(false);
 });
 $('limits').addEventListener('click', () => $('limits-dialog').showModal());
-$('previous').addEventListener('click', () => showStation(stations[stationIndex - 1].id));
-$('next').addEventListener('click', () => showStation(stations[stationIndex + 1].id));
+for (const id of ['previous', 'top-previous']) {
+  $(id).addEventListener('click', () => showStation(stations[stationIndex - 1].id));
+}
+for (const id of ['next', 'top-next']) {
+  $(id).addEventListener('click', () => showStation(stations[stationIndex + 1].id));
+}
 for (const element of document.querySelectorAll('[data-lesson], [data-go]')) {
   element.addEventListener('click', () => {
     if (element === $('explore') && structure.go === 'pleura') {

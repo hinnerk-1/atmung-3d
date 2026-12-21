@@ -56,6 +56,9 @@ h2 { font: 700 clamp(1.2rem, 2vw, 1.55rem)/1.12 Georgia, serif; }
 }
 .top, .top-actions, .lesson-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .top { justify-content: space-between; position: relative; }
+.station-actions { display: grid; grid-template-columns: repeat(2, 96px); gap: 8px; }
+.station-actions button { padding-inline: 8px; }
+.station-actions button:disabled { background: transparent; color: var(--deep); }
 .brand { font: 700 clamp(1.35rem, 2.7vw, 2rem)/1 Georgia, serif; }
 .brand::after {
   content: "";
@@ -284,6 +287,7 @@ dialog::backdrop { background: #332c2470; }
 @media (max-width: 700px) {
   .app { padding-top: max(12px, env(safe-area-inset-top)); }
   .top-actions button { padding-inline: 8px; font-size: .9rem; }
+  .station-actions { flex-basis: 100%; }
   .headline { margin-top: 16px; }
   .museum { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .side { border-left: 0; border-top: 1px solid var(--line); padding: 12px 0 0; gap: 8px; }
