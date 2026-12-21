@@ -1,0 +1,16 @@
+# Gestaltung des Lernmodells
+
+Die Referenzen sind das Augenmodell auf dem Mac mini (Stand a5efeca), das zugehörige, in `teilchenmodell-3d/docs/DESIGN.md` dokumentierte Designsystem und die parallelen Umsetzungen in DNA & Epigenetik und Teilchenmodell. Das Augenmodell bestimmt Aufbau, Materialität und Bedienung.
+
+- **Papier und Präparat.** Warmer Verlauf von #fff8ed über #f6eee5 nach #ede0d0, Tinte #282725 und Sekundärtext #6d625a. Die hochaufgelösten KI-Illustrationen füllen die zentrale Fläche. Die weiche Randmaske verbindet sie mit dem Papiergrund.
+- **Typografie.** Systemschrift mit 16 px und Zeilenhöhe 1,45. Leitfragen stehen in einer kräftigen Systemschrift. Sammlungstitel und fachliche Überschriften setzen Georgia ein. Der kurze Petrolstrich unter dem Sammlungstitel stammt aus der Augenreferenz.
+- **Bedienung.** Kompakter Kopf mit Modellgrenzen, Lernweg und Zurücksetzen. Die Leitfrage steht unmittelbar über dem Präparat. Schmale Kontextspalte und Navigation am Stationsende. Trennlinien in #c5b7a5. Petrol #086c68 markiert Auswahl und Hauptaktionen. Regler, Schaltflächen und Auswahlfelder sind mindestens 44 px hoch. Der sichtbare Fokus verwendet #ba6a13. Die Abstände folgen dem Raster 4, 8, 12, 16, 24, 32 und 48 px.
+- **Bildsprache.** Dunkelbraun gestrichelt markiert die Lage nach der Ausatmung. Ockerfarbene Linien und Pfeile zeigen das Zwerchfell und die Muskelbewegung. Die gerichteten blauen Pfeile markieren Luftstrom. Text und Pfeilrichtung sichern die Bedeutung unabhängig von der Farbe.
+- **Responsive Nutzung.** Ab 700 px abwärts erscheinen Präparat und Steuerung untereinander. Die Bildpunkte sind echte Schaltflächen. Ein Auswahlfeld bietet denselben Zugang zu den Strukturen. Die Seite bleibt scrollbar, auf den Abbildungen wird keine Ziehgeste zum Abfangen des Scrollens verwendet.
+- **Funktionsdarstellung.** Eine räumlich begrenzte Texturverformung erzeugt die Atemstellung aus Bild II. Die separate Druck-, Volumen- und Strömungslogik bleibt auch im Schema bei fehlendem WebGL verfügbar. Die Beispielanimation beginnt auf Anforderung. Bei reduzierter Bewegung wird der Zyklus in stehenden Bildern gezeigt.
+
+Die erste Bildbearbeitung entstand mit dem eingebauten ImageGen. Bild II war die Bearbeitungsgrundlage, der fast gleichbleibende Gemini-Entwurf IV diente als Vergleich. Der Bildentwurf zeigte die Möglichkeiten einer flacheren Einatemstellung, veränderte aber auch Gewebe und Bronchialdetails. Die Anwendung erzeugt deshalb beide Atemstellungen stufenlos aus dem unveränderten Original II. In der Modellansicht und im korrigierten Standbild sind die Veränderungen auf unteren Brustkorb, Lungenbasis, Zwerchfell und den unmittelbaren Leberbereich begrenzt.
+
+## Auftrag für den Bildentwurf
+
+Eine wissenschaftliche Lehrillustration im gleichen Bildausschnitt wie Original II bearbeiten. Oberen Brustkorb, Hals, Schlüsselbeine, obere Luftröhre, Wirbelsäule, Blickrichtung, Licht und Hintergrund erhalten. Bei der tiefen Einatmung das Zwerchfell deutlich senken und abflachen. Beide Kuppeln bleiben nach oben gewölbt, rechts anatomisch höher. Lungen verlängern und seitlich erweitern, untere Rippen anheben und nach außen bewegen, Leber leicht senken. Anatomische Anschlüsse, Gewebecharakter und Bildränder bewahren. Das Bild enthält keine Beschriftungen.

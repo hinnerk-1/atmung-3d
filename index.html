@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6eee5">
+  <meta name="color-scheme" content="only light">
+  <meta name="description" content="Interaktives Lernmodell für die Sekundarstufe I. Untersuche Lunge, Zwerchfell und Pleuraspalt und finde heraus, warum Luft in die Lunge strömt.">
+  <title>Lunge und Atmung · Naturwissenschaftliches Lernmodell</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">Lunge und Atmung</div>
+      <div class="top-actions">
+        <button id="limits" class="quiet" type="button">Modellgrenzen</button>
+        <button id="learn" type="button" aria-expanded="false" aria-controls="lesson-nav">Lernweg</button>
+        <button id="reset" type="button">Zurücksetzen</button>
+      </div>
+      <div id="lesson-nav" class="lesson-nav" hidden>
+        <div class="lesson-head"><strong>Entdecke die Atmung</strong><button id="close-learn" type="button">Schließen</button></div>
+        <nav class="lesson-list" aria-label="Lernweg">
+          <button type="button" data-lesson="anatomie"><strong>Anatomie entdecken</strong><span>Die Teile des Atemapparats untersuchen</span></button>
+          <button type="button" data-lesson="atmung"><strong>Atmung verstehen</strong><span>Bewegung, Druck und Luftstrom vergleichen</span></button>
+          <button type="button" data-lesson="pleura"><strong>Pleuraspalt entdecken</strong><span>Beobachten, wie die Lunge dem Brustkorb folgt</span></button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="headline">
+      <h1 id="question" tabindex="-1">Was bewegt sich beim Atmen?</h1>
+      <p id="subtitle">Tippe eine Stelle am Präparat an und finde heraus, welche Aufgabe sie hat.</p>
+    </div>
+
+    <section id="anatomie" class="view" aria-label="Anatomie entdecken">
+      <div class="museum">
+        <figure>
+          <div class="specimen anatomy-plate" id="anatomy-plate">
+            <img class="plate-image" src="assets/brustkorb.jpg" alt="Brustkorb von vorn mit Luftröhre, Bronchien, beiden Lungenflügeln, Rippen, Zwerchfell und Leber." width="2496" height="1664" draggable="false">
+            <svg id="anatomy-leaders" class="overlay" viewBox="150 12 540 536" aria-hidden="true"></svg>
+            <div id="pins"></div>
+          </div>
+          <figcaption>Anatomisches Lehrpräparat · Vorderansicht</figcaption>
+        </figure>
+
+        <aside class="side" aria-label="Bestandteile des Präparats">
+          <div class="field">
+            <label for="structure-select">Bestandteil auswählen</label>
+            <select id="structure-select"></select>
+          </div>
+          <div class="specimen-info" aria-live="polite">
+            <h2 id="structure-title">Zwerchfell</h2>
+            <p id="structure-info">Der kuppelförmige Muskel trennt Brust- und Bauchraum. Beim Einatmen spannt er sich an, wird flacher und senkt sich.</p>
+          </div>
+          <button id="labels" type="button" aria-pressed="false">Beschriftungen</button>
+          <button id="explore" type="button" class="quiet" data-go="atmung">Bewegung untersuchen ›</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="atmung" class="view" aria-label="Atmung verstehen" hidden>
+      <div class="museum experiment">
+        <figure>
+          <div class="specimen anatomy-plate breath-plate" id="breath-plate">
+            <img id="breath-source" class="plate-image" src="assets/brustkorb.jpg" alt="" width="2496" height="1664" draggable="false">
+            <canvas id="breath-canvas" class="plate-image" hidden aria-hidden="true"></canvas>
+            <svg id="breath-overlay" class="overlay" viewBox="150 12 540 536" role="img" aria-label="Vorderansicht des Brustkorbs. Ockerfarbene Linien markieren die Zwerchfelllage, blaue Pfeile den Luftstrom.">
+              <defs>
+                <marker id="air-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#146488"/></marker>
+                <marker id="muscle-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#92460f"/></marker>
+              </defs>
+              <g id="fallback-shape" hidden aria-hidden="true"></g>
+              <path id="diaphragm-guide" class="diaphragm guide"/>
+              <path id="diaphragm-current" class="diaphragm"/>
+              <g id="muscle-arrows" fill="none" stroke="#92460f" stroke-width="4" marker-end="url(#muscle-head)"></g>
+              <g id="air-arrows" hidden fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+            </svg>
+          </div>
+          <figcaption id="breath-caption">Funktionsdarstellung · Bewegung zur Beobachtung verstärkt</figcaption>
+          <div class="graphic-legend" aria-label="Legende">
+            <span class="key muscle">Zwerchfell</span>
+            <span class="key reference">Lage nach dem Ausatmen</span>
+            <span class="key air">Luftstrom</span>
+          </div>
+        </figure>
+
+        <aside class="side controls" aria-label="Atembewegung steuern">
+          <div class="field">
+            <label for="breath-range">Atemstellung</label>
+            <input id="breath-range" type="range" min="0" max="100" step="1" value="0" aria-describedby="range-help">
+            <div class="range-ends" aria-hidden="true"><span>Ausgeatmet</span><span>Eingeatmet</span></div>
+            <p id="range-help" class="sr-only">Mit den Pfeiltasten oder durch Ziehen verändern. Am Anschlag oder kurz nach dem Loslassen gleicht sich der Druck aus.</p>
+          </div>
+          <div class="segments" role="group" aria-label="Atemzug vormachen">
+            <button type="button" id="inhale">Einatmen</button>
+            <button type="button" id="exhale">Ausatmen</button>
+          </div>
+          <button id="cycle" class="primary" type="button">Atemzyklus starten</button>
+          <p id="breath-action" class="small" role="status"></p>
+          <div class="readouts">
+            <div>
+              <div class="readout-title"><strong>Brustraum</strong><span id="volume-text">kleiner</span></div>
+              <div class="meter" aria-hidden="true"><span id="volume-meter"></span></div>
+            </div>
+            <div>
+              <strong>Druck in den Lungenbläschen</strong>
+              <div class="pressure-meter" aria-hidden="true"><span id="pressure-marker"></span></div>
+              <div class="pressure-labels" aria-hidden="true"><span>tiefer</span><span>außen</span><span>höher</span></div>
+              <p id="pressure-text">gleich dem Außendruck</p>
+            </div>
+            <div class="flow-readout"><strong>Luftstrom</strong><span id="flow-text">Kein Luftstrom</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="observation">
+        <h2>Beobachte einen Atemzug</h2>
+        <p>Lege eine Hand an die unteren Rippen und eine auf den Bauch. Atme ruhig weiter. Wo spürst du beim Einatmen Bewegung? Vergleiche mit dem Präparat.</p>
+        <details>
+          <summary>Wie hängen Bewegung, Druck und Luftstrom zusammen?</summary>
+          <p>Beim Einatmen ziehen sich das Zwerchfell und die äußeren Zwischenrippenmuskeln zusammen. Das Zwerchfell sinkt, die Rippen gehen nach oben und außen. Brustraum und Lunge werden größer. Der Luftdruck in den Lungenbläschen sinkt kurz unter den Außendruck. Luft strömt hinein, bis beide Drücke gleich sind.</p>
+          <p>Beim ruhigen Ausatmen entspannen sich die Atemmuskeln. Die Lunge zieht sich elastisch zusammen. Der Druck in den Lungenbläschen steigt kurz über den Außendruck. Luft strömt hinaus. Auch danach bleibt Luft in der Lunge.</p>
+        </details>
+        <details id="sequence">
+          <summary>Übung: Bringe den Atemzug in die richtige Reihenfolge</summary>
+          <p>Was passiert beim Einatmen zuerst? Wähle danach die nächsten Schritte.</p>
+          <ol id="ordered" class="ordered" aria-label="Deine Reihenfolge"></ol>
+          <div id="sequence-choices" class="exercise-choices"></div>
+          <p id="sequence-feedback" role="status"></p>
+          <button id="retry-sequence" type="button" hidden>Erneut versuchen</button>
+        </details>
+      </div>
+    </section>
+
+    <section id="pleura" class="view" aria-label="Pleuraspalt entdecken" hidden>
+      <div class="museum experiment">
+        <figure>
+          <div class="specimen pleura-plate">
+            <img class="plate-image" src="assets/pleura.jpg" alt="Vergrößerter Ausschnitt. Links liegt das Lungengewebe, rechts die Brustwand mit Rippen und Muskeln. Dazwischen liegen die beiden Pleurablätter mit einem dünnen Flüssigkeitsfilm." width="2496" height="1664" loading="lazy" draggable="false">
+            <svg id="pleura-highlight" class="overlay" viewBox="142 15 580 514" aria-hidden="true"></svg>
+          </div>
+          <figcaption>Lunge und Brustwand im Schnitt · Flüssigkeitsfilm stark vergrößert</figcaption>
+        </figure>
+        <aside class="side" aria-label="Schichten zwischen Lunge und Brustwand">
+          <div id="pleura-layers" class="layer-list" role="group" aria-label="Schicht auswählen"></div>
+          <div class="specimen-info" aria-live="polite">
+            <h2 id="pleura-title">Pleuraspalt</h2>
+            <p id="pleura-info"></p>
+          </div>
+          <details class="coupling" id="coupling">
+            <summary>Kopplung ausprobieren</summary>
+            <figure class="coupling-model">
+              <svg viewBox="0 0 250 104" role="img" aria-label="Schema der gekoppelten Bewegung. Lunge, Flüssigkeitsfilm und Brustwand bleiben nebeneinander, während die Brustwand nach außen wandert.">
+                <path id="coupling-lung" fill="#cc8b7b" stroke="#883b32" stroke-width="2"/>
+                <g id="coupling-wall">
+                  <path d="M143 17h27v55h-27z" fill="#ead1a2" stroke="#7b6550" stroke-width="2"/>
+                  <path d="M139 17v55" stroke="#8b513e" stroke-width="4"/>
+                  <path d="M134 17v55" stroke="#508ca9" stroke-width="6"/>
+                  <path d="M129 17v55" stroke="#9e4337" stroke-width="4"/>
+                </g>
+                <text x="12" y="98">Lunge</text><text x="150" y="98">Brustwand</text>
+              </svg>
+            </figure>
+            <label for="wall-range">Brustwand bewegen</label>
+            <input id="wall-range" type="range" min="0" max="100" value="0" aria-describedby="coupling-caption">
+            <p id="coupling-caption">Der Flüssigkeitsfilm hält die Häute dicht beieinander. So folgt die Lunge der Brustwand, während die Häute bei der Bewegung aneinander vorbeigleiten können.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <details id="quiz" class="quiz">
+      <summary>Stimmt das?</summary>
+      <div class="quiz-card">
+        <p id="quiz-count" class="small"></p>
+        <h2 id="quiz-statement"></h2>
+        <div class="exercise-choices" role="group" aria-labelledby="quiz-statement">
+          <button type="button" data-answer="true">Stimmt</button>
+          <button type="button" data-answer="false">Stimmt nicht</button>
+        </div>
+        <p id="quiz-feedback" role="status"></p>
+        <div class="exercise-choices quiz-nav">
+          <button type="button" id="prev-card">‹ Vorige Karte</button>
+          <button type="button" id="next-card">Nächste Karte ›</button>
+        </div>
+      </div>
+    </details>
+
+    <footer>
+      <button id="previous" type="button" hidden></button>
+      <button id="next" type="button" class="primary">Weiter: Atmung verstehen ›</button>
+    </footer>
+
+    <dialog id="limits-dialog" aria-labelledby="limits-title">
+      <h2 id="limits-title">Was das Modell vereinfacht</h2>
+      <ul>
+        <li>Die Präparate sind KI-Illustrationen. Die Brustwand ist für den Blick in den Brustkorb geöffnet. Die Zeichnung vereinfacht anatomische Einzelheiten wie die genaue Lage von Herz und Lungenlappen.</li>
+        <li>Die Ansicht zeigt die Bewegung von vorn. Die Tiefe des Brustkorbs und das Vorwärtsheben des Brustbeins lassen sich in dieser Perspektive nur erklären. Die Verformung und der Druckanzeiger sind zur Beobachtung überhöht.</li>
+        <li>Die Druckanzeige vergleicht den Luftdruck in den Lungenbläschen mit dem Außendruck. Sie zeigt qualitative Unterschiede beim ruhigen Atmen mit offenen Atemwegen. Der Druck im Pleuraspalt ist eine eigene Größe.</li>
+        <li>Der Flüssigkeitsfilm im Pleuraspalt ist stark vergrößert. Die mechanische Kopplung beruht auf der engen Anlage mit Flüssigkeitsfilm und dem Druck im geschlossenen Pleuraspalt.</li>
+      </ul>
+      <form method="dialog"><button class="primary" autofocus>Verstanden</button></form>
+    </dialog>
+    <noscript><p>Für die Auswahl der Strukturen und den Atemversuch muss JavaScript aktiviert sein.</p></noscript>
+  </main>
+</body>
+</html>
