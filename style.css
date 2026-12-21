@@ -205,7 +205,7 @@ figcaption { text-align: center; padding: 4px 0; }
   background-repeat: no-repeat;
 }
 .field select:hover { background-color: #e8e4d7; }
-.side .quiet { justify-self: start; text-align: left; }
+.side .quiet { justify-self: start; text-align: left; padding-inline: 4px; font-size: .94rem; }
 
 .experiment { border-top: 1px solid var(--line); padding-top: 8px; }
 .segments, .exercise-choices { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -297,9 +297,10 @@ dialog::backdrop { background: #332c2470; }
 
 .pin-label[data-place="right"] { left: 36px; }
 .pin-label[data-place="left"] { right: 36px; }
-.pin-label[data-place="below"], .pin-label[data-place="inside"] { top: 34px; }
+.pin-label[data-place="below"], .pin-label[data-place="diaphragm"], .pin-label[data-place="inside"] { top: 34px; }
 .pin-label[data-place="inside"] { left: 8px; }
 @media (max-width: 700px) {
   .pin-label[data-place="left"] { right: auto; top: 32px; left: 4px; }
   .pin-label[data-place="right"] { left: auto; top: 32px; }
+  .pin-label[data-place="diaphragm"] { left: 44px; }
 }
