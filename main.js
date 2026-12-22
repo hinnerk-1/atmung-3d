@@ -72,17 +72,11 @@ function selectStructure(item) {
 function drawPins() {
   $('labels').setAttribute('aria-pressed', labels);
   const buttons = $('pins').children;
-  $('anatomy-leaders').replaceChildren();
   structures.forEach((item, index) => {
     const pin = buttons[index];
     const visible = labels || item === structure;
     pin.setAttribute('aria-pressed', item === structure);
     pin.querySelector('span').hidden = !visible;
-    if (!item.pin) return;
-    const line = svg('path');
-    line.setAttribute('d', `M${item.pin.join(' ')} L${item.point.join(' ')}`);
-    line.setAttribute('class', item === structure ? 'anatomy-leader selected' : 'anatomy-leader');
-    $('anatomy-leaders').append(line);
   });
 }
 
@@ -92,7 +86,7 @@ function initializeAnatomy() {
     const pin = button('');
     pin.className = 'pin';
     pin.setAttribute('aria-label', item.name);
-    const [x, y] = item.pin ?? item.point;
+    const [x, y] = item.point;
     pin.style.left = `${100 * (x - 150) / 540}%`;
     pin.style.top = `${100 * (y - 12) / 536}%`;
     const name = document.createElement('span');

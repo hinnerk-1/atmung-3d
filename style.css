@@ -176,8 +176,6 @@ h2 { font: 700 clamp(1.2rem, 2vw, 1.55rem)/1.12 Georgia, serif; }
   text-align: center;
 }
 .pin[aria-pressed="true"] .pin-label { color: var(--deep); border-color: var(--teal); }
-.anatomy-leader { fill: none; stroke: #533e2a; stroke-width: 1.5; stroke-dasharray: 4 3; }
-.anatomy-leader.selected { stroke: var(--deep); stroke-width: 2.5; stroke-dasharray: none; }
 figcaption { text-align: center; padding: 4px 0; }
 .side {
   align-self: center;
@@ -301,8 +299,8 @@ dialog::backdrop { background: #332c2470; }
 
 .pin-label[data-place="right"] { left: 36px; }
 .pin-label[data-place="left"] { right: 36px; }
-.pin-label[data-place="below"], .pin-label[data-place="diaphragm"], .pin-label[data-place="inside"] { top: 34px; }
-.pin-label[data-place="inside"] { left: 8px; }
+.pin-label[data-place="below"], .pin-label[data-place="diaphragm"] { top: 34px; }
+.pin-label[data-place="inside"] { right: 36px; }
 @media (max-width: 700px) {
   .pin-label[data-place="left"] { right: auto; top: 32px; left: 4px; }
   .pin-label[data-place="right"] { left: auto; top: 32px; }
