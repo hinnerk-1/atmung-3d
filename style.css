@@ -19,10 +19,11 @@ body {
   color: var(--ink);
   background: radial-gradient(ellipse at 42% 38%, #fff8ed 0, #f6eee5 55%, #ede0d0 100%);
   min-height: 100vh;
+  touch-action: manipulation;
 }
 
 button, select, input { font: inherit; }
-button, select, summary, a { touch-action: manipulation; }
+
 button, select {
   min-height: 44px;
   border: 1px solid var(--teal);
