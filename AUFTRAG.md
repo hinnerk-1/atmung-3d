@@ -12,6 +12,6 @@ Interaktives Lernmodell für die Sekundarstufe I. Die Lernenden sollen erklären
 
 ## Bild und Technik
 
-Originale II und III_korrektur in voller Auflösung. Der kaum sichtbare Unterschied aus dem ursprünglichen Bild IV wird durch eine lokale, stufenlos steuerbare Verformung von Bild II ersetzt. Beide Zwerchfellkuppeln bleiben leicht gewölbt, rechts anatomisch höher. Lungenbasen und Leber sinken. Die unteren Rippen bewegen sich aufwärts und auswärts. Hals, Schlüsselbeine und Hintergrund bleiben fixiert. Der sichtbare Wirbelsäulenabschnitt oberhalb des Zwerchfells dient als Referenz.
+Die korrigierten Präparate sind in der README dokumentiert. Die Animation verformt die Brustkorb-WebP stufenlos. Beide Zwerchfellkuppeln bleiben leicht gewölbt, rechts anatomisch höher. Lungenbasen und Leber sinken. Die unteren Rippen bewegen sich aufwärts und auswärts. Hals, Schlüsselbeine und Hintergrund bleiben fixiert. Der sichtbare Wirbelsäulenabschnitt oberhalb des Zwerchfells dient als Referenz.
 
 Statische HTML-, CSS- und JavaScript-Anwendung für GitHub Pages. Tastatur, sichtbarer Fokus, 44 px große Touch-Ziele, normales Seitenscrollen und die Betriebssystemeinstellung für reduzierte Bewegung werden berücksichtigt. Zielgrößen sind 390 px auf Smartphones und iPads im Hoch- und Querformat. Die App richtet sich direkt an Lernende.

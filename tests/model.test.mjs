@@ -39,20 +39,21 @@ test('Das Zwerchfell hat zwei Kuppeln mit flacherer Mitte, rechts anatomisch hö
   const [right, left] = peaks;
   assert.ok(right[0] < 420 && left[0] > 420);
   assert.ok(right[1] < left[1]);
-  assert.ok(diaphragmEdge[6][1] > left[1] + 5);
+  assert.ok(diaphragmEdge[7][1] > left[1] + 5);
 });
 
 test('Kuppeln sinken und flachen ab, die rechte anatomische Kuppel bleibt höher', () => {
-  const right = deform(...diaphragmEdge[3], 1);
+  const right = deform(...diaphragmEdge[4], 1);
   const left = deform(...diaphragmEdge[9], 1);
-  const middle = deform(...diaphragmEdge[6], 1);
+  const middle = deform(...diaphragmEdge[7], 1);
   assert.ok(right[1] > 401 && left[1] > 405);
   assert.ok(right[1] < left[1] && left[1] < middle[1]);
-  assert.ok(deform(...diaphragmEdge[0], 1)[1] - right[1] < diaphragmEdge[0][1] - diaphragmEdge[3][1]);
+  assert.ok(deform(...diaphragmEdge[0], 1)[1] - right[1] < diaphragmEdge[0][1] - diaphragmEdge[4][1]);
 });
 
 test('Die gerasterte Verformung faltet keine Dreiecke um', () => {
-  for (const position of [.25, .5, .75, 1]) {
+  for (let step = 0; step <= 100; step++) {
+    const position = step / 100;
     const dx = 840 / 112;
     const dy = 560 / 96;
     const signedArea = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);

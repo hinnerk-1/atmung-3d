@@ -272,7 +272,7 @@ function selectLayer(item) {
   }
   const highlight = $('pleura-highlight');
   const line = svg('path');
-  line.setAttribute('d', 'M520 66 Q464 92 428 126 Q428 145 443 180 Q471 257 467 307 Q465 372 451 421 Q439 461 440 499');
+  line.setAttribute('d', 'M543 66 Q498 92 443 125 C446 157 467 179 466 225 C465 254 484 273 482 320 C481 354 470 374 470 410 Q470 455 450 496');
   line.setAttribute('transform', `translate(${item.offset} 0)`);
   line.setAttribute('fill', 'none');
   line.setAttribute('stroke', '#0b514d');

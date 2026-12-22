@@ -12,9 +12,9 @@ Im Projektordner `python3 -m http.server 8080` starten und [localhost:8080](http
 - `src/content.mjs` – Stationstexte, Bildanker und Aufgaben.
 - `src/model.mjs` – Atemstellung, Flussrichtung und Verformungsfeld.
 - `src/specimen.mjs` – Lokale WebGL-Texturverformung und Funktionsannotation. Beim Ausfall von WebGL übernimmt ein SVG-Funktionsschema auf derselben Illustration. Luftstrom und Anzeigen bleiben steuerbar.
-- `assets/brustkorb.jpg` und `assets/pleura.jpg` – originale Gemini-Illustrationen II und III_korrektur mit 2496 × 1664 px. Die beim Arbeiten umbenannten Dateien heißen in der Quellablage `Gemini_Generated_Image_Lunge_I.jpeg` und `Gemini_Generated_Image_Lunge_II.jpeg`. Die Bildausschnitte sind in CSS definiert.
-- `assets/brustkorb.webp` und `assets/pleura.webp` – die ausgelieferten Fassungen mit 2048 px Breite, erzeugt mit `cwebp -q 80 -m 6 -sharp_yuv -resize 2048 0`.
-- `assets/einatemstellung.jpg` – korrigierte Fassung von Bild IV. Sie zeigt den vollständig eingeatmeten Zustand, den die Anwendung aus Bild II berechnet.
+- `assets/brustkorb.webp` – Quelle `Gemini_Lunge_I_korrigiert.webp` (22.12.2026), freigegebene Brustkorbansicht mit zwei Kuppeln, 2048 × 1365 px. Optimiert mit `cwebp -q 72 -m 6`. Anatomie, Animation und SVG-Ersatz verwenden dasselbe Bild.
+- `assets/pleura.jpg` – Original `Gemini_Lunge_I_korrigiert.jpeg` (Gewebeblock, 2496 × 1664 px). Auslieferung als `assets/pleura.webp` mit `cwebp -q 66 -m 6 -resize 2048 1365`.
+- `assets/brustkorb.jpg` und `assets/einatemstellung.jpg` sind historische Entwürfe. Die Anwendung lädt sie nicht.
 - [Auftrag](AUFTRAG.md), [Gestaltungsreferenz](DESIGN.md) und [Recherche](RECHERCHE.md).
 
 ## Prüfen und veröffentlichen
