@@ -42,7 +42,49 @@ button.primary, button[aria-pressed="true"], button[aria-current="step"] {
 button:disabled { opacity: .55; cursor: default; }
 button.quiet { border-color: transparent; padding-inline: 8px; text-decoration: underline; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid #ba6a13; outline-offset: 3px; }
-input[type="range"] { margin: 0; min-height: 44px; width: 100%; accent-color: var(--teal); }
+/* Eigener Regler wie im Zellmodell: auch am linken Anschlag gut sichtbar */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  min-height: 44px;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 4px;
+  background: #988876;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 4px;
+  background: #988876;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  background: var(--teal);
+  box-shadow: 0 0 0 1px var(--deep);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  background: var(--teal);
+  box-shadow: 0 0 0 1px var(--deep);
+}
 summary { min-height: 44px; cursor: pointer; color: var(--deep); font-weight: 650; padding: 12px 0 8px; }
 h1, h2, p, figure { margin: 0; }
 h1 { font-size: clamp(1.65rem, 3.2vw, 2.85rem); font-weight: 760; line-height: 1.08; letter-spacing: -.045em; }
