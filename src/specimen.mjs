@@ -41,9 +41,17 @@ function prepareMesh(gl, program) {
   return indices.length;
 }
 
+// Zeichenfläche an Anzeigegröße und Pixeldichte anpassen, höchstens Bildgröße.
+function fitCanvas(gl, canvas, source) {
+  const shown = canvas.clientWidth || source.clientWidth;
+  const width = Math.min(source.naturalWidth, Math.round(shown * devicePixelRatio)) || source.naturalWidth;
+  if (canvas.width === width) return;
+  canvas.width = width;
+  canvas.height = Math.round(width * HEIGHT / WIDTH);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+
 export function createRasterRenderer(canvas, source) {
-  canvas.width = source.naturalWidth;
-  canvas.height = source.naturalHeight;
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
   if (!gl) return null;
 
@@ -81,8 +89,8 @@ export function createRasterRenderer(canvas, source) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
   const position = gl.getUniformLocation(program, 'position');
-  gl.viewport(0, 0, canvas.width, canvas.height);
   return (value) => {
+    fitCanvas(gl, canvas, source);
     gl.uniform1f(position, value);
     gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
   };

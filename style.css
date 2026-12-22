@@ -22,6 +22,7 @@ body {
 }
 
 button, select, input { font: inherit; }
+button, select, summary, a { touch-action: manipulation; }
 button, select {
   min-height: 44px;
   border: 1px solid var(--teal);
@@ -111,8 +112,11 @@ h2 { font: 700 clamp(1.2rem, 2vw, 1.55rem)/1.12 Georgia, serif; }
   height: auto;
   max-width: none;
   mix-blend-mode: multiply;
-  mask-image: linear-gradient(to right, transparent var(--edge-left), #000 20%, #000 80%, transparent var(--edge-right)),
-    linear-gradient(to bottom, transparent 1%, #000 6%, #000 93%, transparent 98%);
+  --side-fade: linear-gradient(to right, transparent var(--edge-left), #000 20%, #000 80%, transparent var(--edge-right));
+  --vertical-fade: linear-gradient(to bottom, transparent 1%, #000 6%, #000 93%, transparent 98%);
+  -webkit-mask-image: var(--side-fade), var(--vertical-fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--side-fade), var(--vertical-fade);
   mask-composite: intersect;
 }
 .anatomy-plate .plate-image {
@@ -129,8 +133,7 @@ h2 { font: 700 clamp(1.2rem, 2vw, 1.55rem)/1.12 Georgia, serif; }
   left: -24.483%;
   top: -2.918%;
 }
-/* Clip only the illustration and keep the interactive targets in normal touch flow. */
-.specimen { overflow: clip; overflow-clip-margin: 8px; }
+.specimen { overflow: hidden; }
 .overlay, #pins { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #pins .pin {
   position: absolute;
@@ -145,7 +148,6 @@ h2 { font: 700 clamp(1.2rem, 2vw, 1.55rem)/1.12 Georgia, serif; }
   color: var(--deep);
   background: transparent;
   pointer-events: auto;
-  touch-action: manipulation;
   z-index: 1;
 }
 #pins .pin[aria-pressed="true"] { z-index: 2; }
@@ -194,6 +196,7 @@ figcaption { text-align: center; padding: 4px 0; }
 .field { display: grid; gap: 4px; }
 .field label, .coupling label { font-weight: 700; }
 .field select {
+  -webkit-appearance: none;
   appearance: none;
   width: 100%;
   min-width: 0;
@@ -277,7 +280,7 @@ dialog {
 }
 dialog li + li { margin-top: 8px; }
 dialog::backdrop { background: #332c2470; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; -webkit-clip-path: inset(50%); clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 1000px) {
   .museum { gap: 16px; }

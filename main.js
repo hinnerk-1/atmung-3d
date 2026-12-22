@@ -52,7 +52,10 @@ function showStation(id, focus = true) {
   setMenu(false);
   $('quiz').open = false;
   showCard(station.card);
-  if (id === 'atmung') initializeSpecimen();
+  if (id === 'atmung') {
+    initializeSpecimen();
+    drawSpecimen();
+  }
   if (focus) {
     $('question').focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -241,6 +244,10 @@ range.addEventListener('input', () => {
 reduced.addEventListener('change', () => {
   if (motion) stopMotion('Modell angehalten.');
   else $('cycle').textContent = cycleLabel();
+});
+addEventListener('resize', () => {
+  lastDrawn = -1;
+  drawSpecimen();
 });
 $('breath-canvas').addEventListener('webglcontextlost', event => {
   event.preventDefault();
