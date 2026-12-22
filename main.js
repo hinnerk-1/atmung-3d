@@ -422,6 +422,9 @@ $('reset').addEventListener('click', () => {
   setMenu(false);
 });
 
+// Erst hier zur Station Lichtversuch: Der Build der Sammlung kennt keine Sprungmarken.
+$('cell-link').hash = 'versuch';
+
 initializeAnatomy();
 renderBreath(state);
 showStation('anatomie', false);
