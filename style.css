@@ -338,6 +338,22 @@ dialog li + li { margin-top: 8px; }
 dialog::backdrop { background: #332c2470; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; -webkit-clip-path: inset(50%); clip-path: inset(50%); white-space: nowrap; }
 
+@media (min-width: 701px) {
+  #anatomie .museum {
+    grid-template-columns: minmax(0, clamp(420px, calc(100vh - 200px), 830px)) clamp(255px, 30%, 410px);
+    justify-content: center;
+    gap: clamp(20px, 3vw, 48px);
+  }
+  #anatomy-plate { width: 100%; }
+  #anatomie .side {
+    font-size: clamp(1rem, 1.15vw, 1.2rem);
+    gap: clamp(12px, 1.3vw, 22px);
+    padding-inline-start: clamp(16px, 1.6vw, 28px);
+  }
+  #anatomie .specimen-info { padding: 1em; }
+  #anatomie .side :is(button, select) { min-height: 2.8em; font-size: 1em; }
+}
+
 @media (max-width: 1000px) {
   .museum { gap: 16px; }
 }
