@@ -1,4 +1,4 @@
-import { cards, layers, sequence, stations, structures } from './src/content.mjs';
+import { chains, layers, stations, structures } from './src/content.mjs';
 import { breathState, travel } from './src/model.mjs';
 import { createRasterRenderer, updateOverlay } from './src/specimen.mjs';
 
@@ -50,8 +50,6 @@ function showStation(id, focus = true) {
   $('top-next').disabled = !next;
   $('top-next').setAttribute('aria-label', next ? `Weiter: ${next.title}` : 'Weiter');
   setMenu(false);
-  $('quiz').open = false;
-  showCard(station.card);
   if (id === 'atmung') {
     initializeSpecimen();
     drawSpecimen();
@@ -171,7 +169,36 @@ function renderBreath(next) {
   $('pressure-marker').style.left = `${50 + 44 * pressure}%`;
   $('pressure-text').textContent = !moving ? 'gleich dem Außendruck' : pressure < 0 ? 'tiefer als der Außendruck' : 'höher als der Außendruck';
   $('flow-text').textContent = !moving ? 'Kein Luftstrom' : flow > 0 ? 'Luft strömt ein' : 'Luft strömt aus';
+  renderChain(moving ? Math.sign(flow) : 0, position);
   drawSpecimen();
+}
+
+// Ablaufkette zum sichtbaren Zustand: Während der Bewegung läuft die Kette
+// der aktuellen Richtung, in den Endlagen ist der Druck ausgeglichen.
+let lastDirection = 0;
+let chainKey = '';
+function renderChain(direction, position) {
+  if (direction) lastDirection = direction;
+  const kind = (direction || lastDirection) < 0 ? 'aus' : 'ein';
+  const running = direction !== 0;
+  const key = `${kind}${running}`;
+  if (key !== chainKey) {
+    chainKey = key;
+    $('chain-title').textContent = kind === 'ein' ? 'Ablauf beim Einatmen' : 'Ablauf beim Ausatmen';
+    $('chain').classList.toggle('running', running);
+    $('chain').replaceChildren(...chains[kind].map(([title, text]) => {
+      const item = document.createElement('li');
+      const strong = document.createElement('strong');
+      strong.textContent = title;
+      item.append(strong, ' ', text);
+      return item;
+    }));
+  }
+  $('chain-note').textContent = running
+    ? (kind === 'ein' ? 'Einatmung läuft: Erst bewegen sich die Muskeln, dann folgen Druck und Luftstrom.' : 'Ausatmung läuft.')
+    : position >= 1 ? 'Eingeatmet: Der Druck ist ausgeglichen, es strömt keine Luft mehr.'
+    : position <= 0 ? 'Ausgeatmet: Der Druck ist ausgeglichen. Luft bleibt in der Lunge.'
+    : 'Angehalten: Ohne Bewegung gleicht sich der Druck aus, der Luftstrom endet.';
 }
 
 function cycleLabel() {
@@ -304,81 +331,6 @@ selectLayer(layer);
 $('wall-range').addEventListener('input', showCoupling);
 showCoupling();
 
-let cardIndex = 0;
-let answers = new Map();
-
-function showCard(index) {
-  cardIndex = index;
-  $('quiz-count').textContent = `Karte ${index + 1} von ${cards.length}`;
-  $('quiz-statement').textContent = cards[index][0];
-  $('prev-card').disabled = index === 0;
-  $('next-card').disabled = index === cards.length - 1;
-  showAnswer();
-}
-
-function showAnswer() {
-  const [, correct, explanation] = cards[cardIndex];
-  const answer = answers.get(cardIndex);
-  $('quiz-feedback').textContent = answer === undefined ? '' : `${answer === correct ? 'Richtig.' : 'Überlege noch einmal.'} ${explanation}`;
-  for (const element of document.querySelectorAll('[data-answer]')) {
-    element.setAttribute('aria-pressed', String(answer) === element.dataset.answer);
-  }
-}
-
-function changeCard(step) {
-  showCard(cardIndex + step);
-  $('quiz-statement').setAttribute('tabindex', '-1');
-  $('quiz-statement').focus({ preventScroll: true });
-}
-
-$('prev-card').addEventListener('click', () => changeCard(-1));
-$('next-card').addEventListener('click', () => changeCard(1));
-for (const element of document.querySelectorAll('[data-answer]')) {
-  element.addEventListener('click', () => {
-    answers.set(cardIndex, element.dataset.answer === 'true');
-    showAnswer();
-  });
-}
-
-let sequenceIndex = 0;
-
-function resetSequence() {
-  sequenceIndex = 0;
-  $('ordered').replaceChildren();
-  $('sequence-feedback').textContent = '';
-  $('retry-sequence').hidden = true;
-  for (const element of $('sequence-choices').children) element.hidden = false;
-}
-
-for (const index of [2, 0, 3, 1]) {
-  const [id, label] = sequence[index];
-  const element = button(label);
-  element.addEventListener('click', () => {
-    const [expected, , explanation] = sequence[sequenceIndex];
-    if (id !== expected) {
-      $('sequence-feedback').textContent = sequenceIndex
-        ? 'Dieser Schritt folgt später. Was passiert unmittelbar nach dem letzten gewählten Schritt?'
-        : 'Beginne mit dem Auslöser. Was bewegt die Brustwand und das Zwerchfell?';
-      return;
-    }
-    const step = document.createElement('li');
-    step.textContent = label;
-    $('ordered').append(step);
-    sequenceIndex++;
-    element.hidden = true;
-    const complete = sequenceIndex === sequence.length;
-    $('sequence-feedback').textContent = `Richtig. ${explanation}${complete ? ' Die Kette ist vollständig.' : ''}`;
-    $('retry-sequence').hidden = !complete;
-    const next = [...$('sequence-choices').children].find(choice => !choice.hidden);
-    (next ?? $('retry-sequence')).focus({ preventScroll: true });
-  });
-  $('sequence-choices').append(element);
-}
-$('retry-sequence').addEventListener('click', () => {
-  resetSequence();
-  $('sequence-choices').firstElementChild.focus({ preventScroll: true });
-});
-
 $('learn').addEventListener('click', () => {
   if ($('lesson-nav').hidden) setMenu(true);
   else setMenu(false, true);
@@ -401,24 +353,20 @@ for (const element of document.querySelectorAll('[data-lesson], [data-go]')) {
   element.addEventListener('click', () => showStation(element.dataset.lesson ?? element.dataset.go));
 }
 $('reset').addEventListener('click', () => {
-  const { id, card } = stations[stationIndex];
+  const { id } = stations[stationIndex];
   if (id === 'anatomie') {
     labels = false;
     selectStructure(structures[3]);
   } else if (id === 'atmung') {
     stopMotion();
+    lastDirection = 0;
     renderBreath(breathState(0));
-    resetSequence();
-    $('sequence').open = false;
   } else {
     selectLayer(layers[1]);
     $('wall-range').value = 0;
     showCoupling();
     $('coupling').open = false;
   }
-  answers = new Map();
-  showCard(card);
-  $('quiz').open = false;
   setMenu(false);
 });
 

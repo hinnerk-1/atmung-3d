@@ -255,7 +255,7 @@ figcaption { text-align: center; padding: 4px 0; }
 .side .quiet { justify-self: start; text-align: left; padding-inline: 4px; font-size: .94rem; }
 
 .experiment { border-top: 1px solid var(--line); padding-top: 8px; }
-.segments, .exercise-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.segments { display: flex; flex-wrap: wrap; gap: 8px; }
 .segments button { flex: 1; padding-inline: 8px; }
 .range-ends, .readout-title, .pressure-labels, .flow-readout { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .range-ends, .pressure-labels { font-size: .82rem; color: var(--muted); }
@@ -281,7 +281,7 @@ figcaption { text-align: center; padding: 4px 0; }
 }
 #pressure-text { font-size: .93rem; margin-top: 4px; }
 .flow-readout span { color: var(--air); font-weight: 650; }
-#breath-action:empty, #quiz-feedback:empty, #sequence-feedback:empty, .ordered:empty { display: none; }
+#breath-action:empty, #chain-note:empty { display: none; }
 .diaphragm { fill: none; stroke: var(--muscle); stroke-width: 4; stroke-linecap: round; }
 .diaphragm.guide { stroke: #5e4d3e; stroke-dasharray: 7 6; stroke-width: 2.5; }
 .graphic-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: .82rem; }
@@ -292,6 +292,7 @@ figcaption { text-align: center; padding: 4px 0; }
 
 .observation { padding: 16px 0 0; border-top: 1px solid var(--line); margin-top: 16px; }
 .observation > p { margin: 8px 0; }
+.observation > h2 + p, .observation details + h2 { margin-top: 16px; }
 .observation p, details > p { max-width: 74ch; }
 .gas-exchange {
   display: grid;
@@ -306,24 +307,19 @@ figcaption { text-align: center; padding: 4px 0; }
 .gas-exchange .structure { fill: var(--ink); font-family: Georgia, serif; font-weight: 700; }
 .gas-exchange p { margin-top: 8px; max-width: 62ch; }
 .model-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--deep); font-weight: 650; text-underline-offset: 4px; }
-details .exercise-choices, .quiz-card > * + *, #retry-sequence, #sequence-feedback { margin-top: 8px; }
-.ordered { padding-inline-start: 24px; }
+.chain { display: grid; gap: 4px; margin: 8px 0 0; padding-inline-start: 24px; max-width: 74ch; }
+.chain li { padding: 4px 0; color: var(--muted); }
+.chain li strong { color: var(--ink); }
+.chain.running li { color: var(--ink); }
+.chain.running li::marker { color: var(--teal); font-weight: 700; }
+.chain.running li strong { color: var(--deep); }
+#chain-note { margin-top: 8px; }
 .layer-list { display: grid; gap: 4px; }
 .layer-list button { text-align: left; display: flex; align-items: center; gap: 8px; }
 .layer-chip { width: 16px; height: 8px; border: 1px solid currentColor; border-radius: 4px; flex: none; }
 .coupling { border-top: 1px solid var(--line); }
 .coupling svg { width: 100%; max-height: 136px; display: block; fill: var(--muted); font-size: 13px; }
 .coupling p { font-size: .9rem; }
-.quiz { padding-top: 4px; margin-top: 16px; border-top: 1px solid var(--line); }
-.quiz-card {
-  width: min(100%, 680px);
-  padding: 16px;
-  border: 1px solid var(--teal);
-  border-radius: 12px;
-  background: var(--white);
-}
-.quiz-card h2 { font-size: 1.25rem; }
-.quiz-card .quiz-nav { justify-content: space-between; }
 footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
 footer #next { margin-left: auto; }
 dialog {

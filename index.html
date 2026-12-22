@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6eee5">
   <meta name="color-scheme" content="only light">
-  <meta name="description" content="Interaktives Lernmodell für die Sekundarstufe I. Untersuche Lunge, Zwerchfell und Pleuraspalt und finde heraus, warum Luft in die Lunge strömt.">
+  <meta name="description" content="Interaktives Lernmodell für die Sekundarstufe I. Lunge, Zwerchfell und Pleuraspalt im Präparat: warum Luft beim Einatmen in die Lunge strömt.">
   <meta name="apple-mobile-web-app-title" content="Lunge">
   <title>Lunge und Atmung · Naturwissenschaftliches Lernmodell</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
@@ -32,14 +32,14 @@
         <nav class="lesson-list" aria-label="Lernweg">
           <button type="button" data-lesson="anatomie"><strong>Anatomie entdecken</strong><span>Die Teile des Atemapparats untersuchen</span></button>
           <button type="button" data-lesson="atmung"><strong>Atmung verstehen</strong><span>Bewegung, Druck und Luftstrom vergleichen</span></button>
-          <button type="button" data-lesson="pleura"><strong>Pleuraspalt entdecken</strong><span>Beobachten, wie die Lunge dem Brustkorb folgt</span></button>
+          <button type="button" data-lesson="pleura"><strong>Pleuraspalt entdecken</strong><span>Wie die Lunge dem Brustkorb folgt</span></button>
         </nav>
       </div>
     </header>
 
     <div class="headline">
       <h1 id="question" tabindex="-1">Was bewegt sich beim Atmen?</h1>
-      <p id="subtitle">Tippe eine Stelle am Präparat an und finde heraus, welche Aufgabe sie hat.</p>
+      <p id="subtitle"></p>
     </div>
 
     <section id="anatomie" class="view" aria-label="Anatomie entdecken">
@@ -123,21 +123,16 @@
       </div>
 
       <div class="observation">
-        <h2>Beobachte einen Atemzug</h2>
-        <p>Lege eine Hand an die unteren Rippen und eine auf den Bauch. Atme ruhig weiter. Wo spürst du beim Einatmen Bewegung? Vergleiche mit dem Präparat.</p>
+        <h2 id="chain-title">Ablauf beim Einatmen</h2>
+        <ol id="chain" class="chain" aria-live="polite"></ol>
+        <p id="chain-note" class="small"></p>
         <details>
           <summary>Wie hängen Bewegung, Druck und Luftstrom zusammen?</summary>
-          <p>Beim Einatmen ziehen sich das Zwerchfell und die äußeren Zwischenrippenmuskeln zusammen. Das Zwerchfell sinkt, die Rippen gehen nach oben und außen. Brustraum und Lunge werden größer. Der Luftdruck in den Lungenbläschen sinkt kurz unter den Außendruck. Luft strömt hinein, bis beide Drücke gleich sind.</p>
+          <p>Beim Einatmen ziehen sich das Zwerchfell und die äußeren Zwischenrippenmuskeln zusammen. Das Zwerchfell sinkt, die Rippen gehen nach oben und außen. Brustraum und Lunge werden größer. Der Luftdruck in den Lungenbläschen sinkt kurz unter den Außendruck. Luft strömt hinein, bis beide Drücke gleich sind. Die Luft strömt also hinein, weil der Brustraum größer wird – nicht umgekehrt.</p>
           <p>Beim ruhigen Ausatmen entspannen sich die Atemmuskeln. Die Lunge zieht sich elastisch zusammen. Der Druck in den Lungenbläschen steigt kurz über den Außendruck. Luft strömt hinaus. Auch danach bleibt Luft in der Lunge.</p>
         </details>
-        <details id="sequence">
-          <summary>Übung: Bringe den Atemzug in die richtige Reihenfolge</summary>
-          <p>Was passiert beim Einatmen zuerst? Wähle danach die nächsten Schritte.</p>
-          <ol id="ordered" class="ordered" aria-label="Deine Reihenfolge"></ol>
-          <div id="sequence-choices" class="exercise-choices"></div>
-          <p id="sequence-feedback" role="status"></p>
-          <button id="retry-sequence" type="button" hidden>Erneut versuchen</button>
-        </details>
+        <h2>Selbstversuch: ein Atemzug</h2>
+        <p>Mit einer Hand an den unteren Rippen und einer auf dem Bauch ist beim ruhigen Einatmen zu spüren, wie sich beides nach außen bewegt: Die Rippen heben sich, und das sinkende Zwerchfell schiebt die Bauchorgane nach vorn – wie im Präparat.</p>
       </div>
       <section class="gas-exchange" aria-labelledby="gas-title">
         <figure>
@@ -190,7 +185,7 @@
             <p id="pleura-info"></p>
           </div>
           <details class="coupling" id="coupling">
-            <summary>Kopplung ausprobieren</summary>
+            <summary>Kopplung von Lunge und Brustwand</summary>
             <figure class="coupling-model">
               <svg viewBox="0 0 250 104" role="img" aria-label="Schema der gekoppelten Bewegung. Lunge, Flüssigkeitsfilm und Brustwand bleiben nebeneinander, während die Brustwand nach außen wandert.">
                 <path id="coupling-lung" fill="#cc8b7b" stroke="#883b32" stroke-width="2"/>
@@ -210,23 +205,6 @@
         </aside>
       </div>
     </section>
-
-    <details id="quiz" class="quiz">
-      <summary>Stimmt das?</summary>
-      <div class="quiz-card">
-        <p id="quiz-count" class="small"></p>
-        <h2 id="quiz-statement"></h2>
-        <div class="exercise-choices" role="group" aria-labelledby="quiz-statement">
-          <button type="button" data-answer="true">Stimmt</button>
-          <button type="button" data-answer="false">Stimmt nicht</button>
-        </div>
-        <p id="quiz-feedback" role="status"></p>
-        <div class="exercise-choices quiz-nav">
-          <button type="button" id="prev-card">‹ Vorige Karte</button>
-          <button type="button" id="next-card">Nächste Karte ›</button>
-        </div>
-      </div>
-    </details>
 
     <footer>
       <button id="previous" type="button" hidden></button>
