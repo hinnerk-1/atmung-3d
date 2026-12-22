@@ -18,16 +18,18 @@ export function travel(from, to, elapsed, duration) {
   return breathState(position, Math.sign(to - from), Math.sin(Math.PI * phase));
 }
 
+// Zwei Kuppeln: anatomisch rechts (im Bild links, über der Leber) höher,
+// dazwischen die flachere Mitte unter dem Herzen.
 const ribLine = [
-  [257, 453], [283, 405], [308, 382], [340, 370], [369, 371],
-  [395, 375], [420, 377], [451, 378], [480, 383], [515, 397],
-  [547, 408], [570, 431], [584, 465],
+  [257, 453], [283, 405], [308, 380], [340, 367], [369, 370],
+  [395, 380], [420, 388], [446, 387], [472, 380], [504, 377],
+  [536, 390], [566, 424], [584, 465],
 ];
 export const diaphragmEdge = ribLine;
 
 const dropProfile = [
-  [253, 0], [283, 17], [308, 25], [340, 37], [369, 38], [395, 41],
-  [420, 42], [451, 38], [480, 32], [515, 20], [547, 20], [570, 12], [585, 0],
+  [253, 0], [283, 17], [308, 27], [340, 37], [369, 36], [395, 31],
+  [420, 28], [446, 28], [472, 31], [504, 32], [536, 24], [566, 12], [585, 0],
 ];
 
 function sampleProfile(profile, x) {

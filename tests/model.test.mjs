@@ -30,12 +30,21 @@ test('Rippen bewegen sich nach oben und außen, beide Lungenbasen und die Leber 
     assert.ok(outward * (nextX - x) > 10);
     assert.ok(nextY < 380);
   }
-  for (const [x, y] of [[340, 365], [480, 379], [335, 453]]) assert.ok(deform(x, y, 1)[1] > y + 15);
+  for (const [x, y] of [[340, 365], [500, 377], [335, 453]]) assert.ok(deform(x, y, 1)[1] > y + 15);
+});
+
+test('Das Zwerchfell hat zwei Kuppeln mit flacherer Mitte, rechts anatomisch höher', () => {
+  const peaks = diaphragmEdge.filter(([, y], i) => i && i < diaphragmEdge.length - 1 && y < diaphragmEdge[i - 1][1] && y < diaphragmEdge[i + 1][1]);
+  assert.equal(peaks.length, 2);
+  const [right, left] = peaks;
+  assert.ok(right[0] < 420 && left[0] > 420);
+  assert.ok(right[1] < left[1]);
+  assert.ok(diaphragmEdge[6][1] > left[1] + 5);
 });
 
 test('Kuppeln sinken und flachen ab, die rechte anatomische Kuppel bleibt höher', () => {
   const right = deform(...diaphragmEdge[3], 1);
-  const left = deform(...diaphragmEdge[8], 1);
+  const left = deform(...diaphragmEdge[9], 1);
   const middle = deform(...diaphragmEdge[6], 1);
   assert.ok(right[1] > 401 && left[1] > 405);
   assert.ok(right[1] < left[1] && left[1] < middle[1]);
