@@ -139,6 +139,39 @@
           <button id="retry-sequence" type="button" hidden>Erneut versuchen</button>
         </details>
       </div>
+      <section class="gas-exchange" aria-labelledby="gas-title">
+        <figure>
+          <svg viewBox="0 0 440 324" role="img" aria-labelledby="alveole-title">
+            <title id="alveole-title">Schnitt durch ein Lungenbläschen mit anliegendem Blutgefäß. Sauerstoff gelangt aus der Luft ins Blut, Kohlenstoffdioxid aus dem Blut in die Luft.</title>
+            <defs>
+              <radialGradient id="alveole-air" cx="42%" cy="42%"><stop offset="0" stop-color="#fffdf8"/><stop offset=".72" stop-color="#f6e4da"/><stop offset="1" stop-color="#e2b3a5"/></radialGradient>
+              <linearGradient id="alveole-blood" x1="0" x2="1"><stop offset=".2" stop-color="#a9798f"/><stop offset=".8" stop-color="#e08377"/></linearGradient>
+              <marker id="gas-in" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#146488"/></marker>
+              <marker id="gas-out" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#685247"/></marker>
+            </defs>
+            <g transform="translate(220 166)">
+              <g fill="#d5917f" stroke="#8d4d40" stroke-width="2"><circle cx="-66" cy="-82" r="42"/><circle cx="66" cy="-82" r="42"/></g>
+              <g fill="url(#alveole-air)" stroke="#a96555" stroke-width="1.5"><circle cx="-66" cy="-82" r="34"/><circle cx="66" cy="-82" r="34"/></g>
+              <path d="M-162 -112C-136 -88 -110 -60 -116 -20A118 118 0 1 0 116 -20C110 -60 136 -88 162 -112" fill="none" stroke="#84443f" stroke-width="37"/>
+              <path d="M-162 -112C-136 -88 -110 -60 -116 -20A118 118 0 1 0 116 -20C110 -60 136 -88 162 -112" fill="none" stroke="url(#alveole-blood)" stroke-width="33"/>
+              <ellipse cx="-112" cy="28" rx="10" ry="6" transform="rotate(66 -112 28)" fill="#6b3a55"/><ellipse cx="-103" cy="64" rx="10" ry="6" transform="rotate(70 -103 64)" fill="#73384f"/><ellipse cx="-74" cy="88" rx="10" ry="6" transform="rotate(30 -74 88)" fill="#7b3549"/><ellipse cx="-45" cy="112" rx="10" ry="6" transform="rotate(34 -45 112)" fill="#833343"/><ellipse cx="-8" cy="115" rx="10" ry="6" transform="rotate(-6 -8 115)" fill="#8b303d"/><ellipse cx="29" cy="117" rx="10" ry="6" transform="rotate(-2 29 117)" fill="#932e37"/><ellipse cx="61" cy="98" rx="10" ry="6" transform="rotate(-42 61 98)" fill="#9b2b31"/><ellipse cx="93" cy="78" rx="10" ry="6" transform="rotate(-38 93 78)" fill="#a3292b"/><ellipse cx="107" cy="43" rx="10" ry="6" transform="rotate(-78 107 43)" fill="#ab2625"/><ellipse cx="121" cy="8" rx="10" ry="6" transform="rotate(-74 121 8)" fill="#b3241f"/>
+              <path d="M-20 -160V-88A90 90 0 1 0 20 -88V-160" fill="url(#alveole-air)" stroke="#8d4d40" stroke-width="11" stroke-linejoin="round"/>
+              <path d="M-20 -160V-88A90 90 0 1 0 20 -88V-160" fill="none" stroke="#dc9d8c" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M62 8L94 60" stroke="#fffaf4" stroke-width="9"/><path d="M62 8L94 60" stroke="#146488" stroke-width="5" marker-end="url(#gas-in)"/>
+              <path d="M-86 86L-48 50" stroke="#fffaf4" stroke-width="9"/><path d="M-86 86L-48 50" stroke="#685247" stroke-width="5" marker-end="url(#gas-out)"/>
+              <g text-anchor="middle"><text y="-32" class="structure">Lungenbläschen</text><text x="22" y="4" fill="#146488">Sauerstoff</text><text x="-14" y="38" fill="#685247">Kohlenstoffdioxid</text></g>
+              <path d="M130 50L156 72" stroke="#533e2a" stroke-width="1.5" stroke-dasharray="4 3"/><text x="136" y="92" class="structure">Blutgefäß</text>
+            </g>
+          </svg>
+          <figcaption>Lungenbläschen im Schnitt · stark vergrößert</figcaption>
+        </figure>
+        <div>
+          <h2 id="gas-title">Was passiert in den Lungenbläschen?</h2>
+          <p>Feine Blutgefäße umgeben jedes Lungenbläschen. Durch die sehr dünne Wand gelangt Sauerstoff aus der Luft ins Blut. Kohlenstoffdioxid gelangt aus dem Blut in die Luft und wird ausgeatmet.</p>
+          <p>Atmen ist nicht dasselbe wie Zellatmung. Das Blut bringt den Sauerstoff zu den Zellen. Erst dort findet die Zellatmung statt: Die Zellen nutzen Sauerstoff und Traubenzucker, um Energie bereitzustellen. Dabei entsteht Kohlenstoffdioxid.</p>
+          <a class="model-link" href="https://hinnerk-1.github.io/zelle/#versuch">Zellatmung im Modell „Die Zelle“ ansehen ›</a>
+        </div>
+      </section>
     </section>
 
     <section id="pleura" class="view" aria-label="Pleuraspalt entdecken" hidden>

@@ -292,6 +292,19 @@ figcaption { text-align: center; padding: 4px 0; }
 .observation { padding: 16px 0 0; border-top: 1px solid var(--line); margin-top: 16px; }
 .observation > p { margin: 8px 0; }
 .observation p, details > p { max-width: 74ch; }
+.gas-exchange {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.gas-exchange svg { display: block; width: 100%; height: auto; fill: none; font-size: 16px; font-weight: 650; }
+.gas-exchange .structure { fill: var(--ink); font-family: Georgia, serif; font-weight: 700; }
+.gas-exchange p { margin-top: 8px; max-width: 62ch; }
+.model-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--deep); font-weight: 650; text-underline-offset: 4px; }
 details .exercise-choices, .quiz-card > * + *, #retry-sequence, #sequence-feedback { margin-top: 8px; }
 .ordered { padding-inline-start: 24px; }
 .layer-list { display: grid; gap: 4px; }
@@ -333,6 +346,7 @@ dialog::backdrop { background: #332c2470; }
   .station-actions { flex-basis: 100%; }
   .headline { margin-top: 16px; }
   .museum { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .gas-exchange { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .side { border-left: 0; border-top: 1px solid var(--line); padding: 12px 0 0; gap: 8px; }
   .pin-label { max-width: 104px; padding: 4px; overflow-wrap: anywhere; }
   .specimen { width: min(100%, 440px); }
