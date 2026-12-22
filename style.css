@@ -363,5 +363,5 @@ dialog::backdrop { background: #332c2470; }
 @media (max-width: 700px) {
   .pin-label[data-place="left"] { right: auto; top: 32px; left: 4px; }
   .pin-label[data-place="right"] { left: auto; top: 32px; }
-  .pin-label[data-place="diaphragm"] { left: 44px; }
+  .pin-label[data-place="inside"] { top: 32px; right: 4px; max-width: none; }
 }

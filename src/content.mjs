@@ -23,10 +23,10 @@ export const stations = [
 export const structures = [
   { id: 'trachea', name: 'Luftröhre', point: [419, 134], label: 'right', text: 'Die Luftröhre leitet Atemluft zu den beiden Hauptbronchien. Knorpelspangen halten sie offen.' },
   { id: 'bronchi', name: 'Bronchien', point: [380, 233], label: 'below', text: 'Die Bronchien verzweigen sich in der Lunge. Sie leiten die Luft bis zu den kleinsten Atemwegen und von dort zu den Lungenbläschen.' },
-  { id: 'lungs', name: 'Lungenflügel', point: [514, 334], label: 'right', text: 'In den Lungenbläschen gelangt Sauerstoff ins Blut und Kohlenstoffdioxid aus dem Blut in die Atemluft. Die elastischen Lungenflügel werden beim Einatmen durch die Bewegung von Zwerchfell und Brustkorb gedehnt.', go: 'atmung' },
+  { id: 'lungs', name: 'Lungenflügel', point: [514, 334], label: 'inside', text: 'In den Lungenbläschen gelangt Sauerstoff ins Blut und Kohlenstoffdioxid aus dem Blut in die Atemluft. Die elastischen Lungenflügel werden beim Einatmen durch die Bewegung von Zwerchfell und Brustkorb gedehnt.', go: 'atmung' },
   { id: 'diaphragm', name: 'Zwerchfell', point: [353, 391], label: 'diaphragm', text: 'Der kuppelförmige Muskel trennt Brust- und Bauchraum. Beim Einatmen spannt er sich an, wird flacher und senkt sich.', go: 'atmung' },
   { id: 'ribs', name: 'Rippen', point: [597, 305], label: 'right', text: 'Die Rippen schützen die Organe im Brustkorb. Beim Einatmen bewegen sie sich nach oben und außen. So tragen sie zur Erweiterung des Brustraums bei.', go: 'atmung' },
-  { id: 'intercostals', name: 'Zwischenrippenmuskulatur', short: 'Rippenmuskeln', point: [603, 390], label: 'inside', text: 'Die äußeren Zwischenrippenmuskeln heben beim Einatmen die Rippen an. Beim ruhigen Ausatmen entspannen sie sich.', go: 'atmung' },
+  { id: 'intercostals', name: 'Zwischenrippenmuskulatur', short: 'Rippenmuskeln', point: [594, 446], label: 'inside', text: 'Die äußeren Zwischenrippenmuskeln heben beim Einatmen die Rippen an. Beim ruhigen Ausatmen entspannen sie sich.', go: 'atmung' },
 ];
 
 export const layers = [
