@@ -66,7 +66,6 @@ function selectStructure(item) {
   $('structure-info').textContent = item.text;
   $('explore').hidden = !item.go;
   $('explore').dataset.go = item.go ?? '';
-  $('explore').textContent = item.go === 'pleura' ? 'Schichten untersuchen ›' : 'Bewegung untersuchen ›';
   drawPins();
 }
 
@@ -398,12 +397,7 @@ for (const id of ['next', 'top-next']) {
   $(id).addEventListener('click', () => showStation(stations[stationIndex + 1].id));
 }
 for (const element of document.querySelectorAll('[data-lesson], [data-go]')) {
-  element.addEventListener('click', () => {
-    if (element === $('explore') && structure.go === 'pleura') {
-      selectLayer(layers.find(item => item.id === structure.id));
-    }
-    showStation(element.dataset.lesson ?? element.dataset.go);
-  });
+  element.addEventListener('click', () => showStation(element.dataset.lesson ?? element.dataset.go));
 }
 $('reset').addEventListener('click', () => {
   const { id, card } = stations[stationIndex];

@@ -4,7 +4,7 @@ Interaktives Lernmodell für die Sekundarstufe I. Die Lernenden sollen erklären
 
 ## Stationen
 
-- **Anatomie entdecken.** Im Präparat lassen sich Luftröhre, Bronchien, Lungenflügel, Zwerchfell, Rippen, Zwischenrippenmuskulatur, Lungenfell, Rippenfell und Pleuraspalt auswählen. Beschriftungen sind zuschaltbar. Zu jeder Struktur gibt es eine kurze Erklärung.
+- **Anatomie entdecken.** Im Präparat lassen sich Luftröhre, Bronchien, Lungenflügel, Zwerchfell, Rippen und Zwischenrippenmuskulatur auswählen. Lungenfell, Rippenfell und Pleuraspalt sind in dieser Größe nicht unterscheidbar und stehen nur auf der Pleura-Station. Beschriftungen sind zuschaltbar. Zu jeder Struktur gibt es eine kurze Erklärung.
 - **Atmung verstehen.** Atemstellung per Regler verändern, einen einzelnen Atemzug ansehen oder den Zyklus laufen lassen und anhalten. Die Darstellung verbindet Muskelbewegung, Brustraumvolumen, Druck in den Lungenbläschen und Luftstrom. Die Endlagen zeigen Druckgleichheit und keinen Luftstrom. Der Beobachtungsauftrag zur eigenen Atmung und die Reihenfolgeübung ergänzen den Versuch.
 - **Pleuraspalt entdecken.** Die vergrößerte Illustration zeigt Lungenfell, Flüssigkeitsfilm und Rippenfell. Die Schichten sind einzeln markierbar. Ein dazugehöriger Regler zeigt, wie die Lunge der Brustwand folgt.
 - **Stimmt das?** Sieben Karten mit unmittelbar erklärender Rückmeldung. Die Stationen öffnen die jeweils thematisch passende Karte. Alle Karten bleiben über Vor und Zurück erreichbar.
