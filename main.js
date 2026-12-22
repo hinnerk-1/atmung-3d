@@ -422,8 +422,8 @@ $('reset').addEventListener('click', () => {
   setMenu(false);
 });
 
-// Erst hier zur Station Lichtversuch: Der Build der Sammlung kennt keine Sprungmarken.
-$('cell-link').hash = 'versuch';
+// Der Build der Sammlung schreibt Modell-Adressen nur im Skript um.
+$('cell-link').href = 'https://hinnerk-1.github.io/zelle/#versuch';
 
 initializeAnatomy();
 renderBreath(state);
